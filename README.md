@@ -28,6 +28,8 @@ The generated `index.html` can also be hosted on GitHub Pages: Settings → Page
 
 Switching the interface language preserves editor contents, settings, theme, PDF redactions and review confirmations. It changes interface messages and download suffixes (`-protected` / `-protegido`). **Brazilian detection rules and fictional replacement values stay the same in both languages.** Imported content is never translated.
 
+Select a passage in **Original text** and click **Anonymize selection** to replace that occurrence with `[REDACTED]` in the protected output. Repeat for additional passages. Manual selections stay in memory, follow edits and survive language/detection changes; clearing, loading an example or importing another file resets them. Overlapping automatic matches are fully concealed. Invalid protected JSON still blocks copy/download. Always review the result.
+
 ## Text files
 
 Select **Import file**, review the protected output, then choose **Download protected**. Exports use a neutral name such as `safepaste-protected.json` or `safepaste-protegido.json`. Only the validated file extension is carried over from the original filename. Pasted text downloads with the `.txt` extension.

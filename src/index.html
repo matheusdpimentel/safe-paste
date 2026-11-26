@@ -17,7 +17,6 @@
     </header>
     <main>
       <section class="intro">
-        <div class="eyebrow" data-i18n="ui.eyebrow"></div>
         <h1><span data-i18n="ui.headingFirst"></span><br><span data-i18n="ui.headingSecond"></span><span class="period">.</span></h1>
         <p data-i18n="ui.intro"></p>
       </section>
@@ -29,7 +28,7 @@
       <section class="workspace" aria-label="Sanitization editor" data-i18n-aria-label="ui.editorLabel">
         <div class="workspace-header">
           <div class="workspace-title"><span data-i18n="ui.editor"></span> <span class="soft-text" data-i18n="ui.editorSubtitle"></span></div>
-          <div class="workspace-actions"><input type="file" id="text-file" accept=".txt,.json,.md,text/plain,application/json,text/markdown" aria-label="Import a TXT, JSON or Markdown file" data-i18n-aria-label="ui.importLabel" hidden><button id="text-pick" class="button button-text" type="button" data-i18n="ui.import"></button><button id="example" class="button button-text" type="button" data-i18n="ui.example"></button><button id="clear" class="button button-text" type="button" data-i18n="ui.clear"></button></div>
+          <div class="workspace-actions"><button id="redact-selection" class="button button-primary" type="button" disabled data-i18n="ui.redactSelection" data-i18n-title="ui.redactSelectionHint" title="Select a passage in the original text first"></button><input type="file" id="text-file" accept=".txt,.json,.md,text/plain,application/json,text/markdown" aria-label="Import a TXT, JSON or Markdown file" data-i18n-aria-label="ui.importLabel" hidden><button id="text-pick" class="button button-text" type="button" data-i18n="ui.import"></button><button id="example" class="button button-text" type="button" data-i18n="ui.example"></button><button id="clear" class="button button-text" type="button" data-i18n="ui.clear"></button></div>
         </div>
         <div class="text-file-info" id="text-file-info" hidden>
       <span class="text-file-label" data-i18n="ui.localFile"></span><span class="text-file-name" id="text-file-name"></span>

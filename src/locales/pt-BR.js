@@ -1,7 +1,6 @@
 export const ptBR = {
   "ui.home": "SafePaste, início",
   "ui.local": "Tudo acontece no seu navegador",
-  "ui.eyebrow": "FERRAMENTA LOCAL",
   "ui.headingFirst": "Proteja antes",
   "ui.headingSecond": "de compartilhar",
   "ui.intro": "Identifique e oculte dados sensíveis antes de compartilhá-los com uma IA, promovendo mais privacidade, segurança e boas práticas alinhadas à LGPD.",
@@ -18,6 +17,9 @@ export const ptBR = {
   "ui.localFile": "Arquivo local",
   "ui.editable": "Editável · nenhuma transferência",
   "ui.original": "Texto original",
+  "ui.redactSelection": "Anonimizar seleção",
+  "ui.redactSelectionHint": "Selecione um trecho no texto original e clique para ocultá-lo no texto protegido.",
+  "kind.Manual": "Seleção manual",
   "ui.highlightHint": "Os dados detectados são destacados",
   "ui.inputPlaceholder": "Cole seu texto aqui…",
   "ui.protected": "Texto protegido",

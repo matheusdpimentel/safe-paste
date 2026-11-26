@@ -187,3 +187,6 @@
 .language-switch button[aria-pressed="true"]{color:var(--green);font-weight:700}
 .language-switch button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 @media(max-width:600px){.topbar-right{gap:10px}.language-switch{gap:2px}}
+
+.workspace-actions{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:800px){.workspace-header{flex-wrap:wrap;gap:10px}.workspace-actions{justify-content:flex-start}}

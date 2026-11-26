@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EiGongjhkKuqq37eWItuC3sWk7i6oMfibVpd40BCj9s=' 'sha256-3bmNZM4qcetydPrgrSj0+u8/U6hjjhDoNp4aXzAp0cg=' 'wasm-unsafe-eval'; style-src 'sha256-rzZuIyl0SdCqrgDU35tE+hIRTEo45ewzpYUfJe7MGz4='; img-src data: blob:; font-src data: blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T53MzBNNaDDxddytVHlNYivdM2UfSIOfijKrkjc76kE=' 'sha256-3bmNZM4qcetydPrgrSj0+u8/U6hjjhDoNp4aXzAp0cg=' 'wasm-unsafe-eval'; style-src 'sha256-GCNMJVYrSRiT9zVoF/6SfVo2SMPnXllNsVb41AFqMLE='; img-src data: blob:; font-src data: blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title data-i18n="page.title">SafePaste — Protect before you share</title>
   <meta name="description" content="Hide credentials and personal data before sharing. Local, best-effort processing without content uploads." data-i18n-content="page.description">
   <style>:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;color:#202420;background:#f9faf8;--line:#e5e9e3;--muted:#818a82;--green:#3c7457;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}*{box-sizing:border-box}body{margin:0}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #72a283;outline-offset:3px}.shell{max-width:1248px;margin:auto;padding:0 40px}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.wordmark{font-size:16px;font-weight:690;letter-spacing:-.45px;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.brand-symbol{display:grid;place-items:center;background:#263a2f;color:#fff;width:33px;height:33px;border-radius:8px;font-size:20px;font-weight:700;letter-spacing:-2px;padding-right:2px}.brand-symbol span{color:#92ceaa}.local-label{font-size:12px;color:#69756b;display:flex;align-items:center;gap:9px}.local-dot{width:7px;height:7px;border-radius:50%;background:#64a67b}.intro{padding:72px 0 52px}.eyebrow,.subheading{font-size:10px;letter-spacing:1.6px;font-weight:740;color:#78877a}.intro h1{font-size:clamp(42px,5.3vw,69px);letter-spacing:-3px;line-height:1.045;margin:20px 0 20px;font-weight:680}.period{color:#66a77d}.intro p{max-width:565px;color:#6d776f;font-size:15px;line-height:1.75;margin:0}.workspace{border:1px solid #e0e5dd;border-radius:13px;background:#fff;box-shadow:0 9px 35px #23372a08;overflow:hidden}.workspace-header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line)}.workspace-title{font-size:12px;font-weight:700}.soft-text{font-weight:450;color:#9da69e}.workspace-actions{display:flex;gap:4px}.button{border:none;border-radius:7px;padding:9px 13px;font-size:12px;font-weight:620;background:none}.button-text{color:#737e75}.button-text:hover{background:#f3f6f2;color:#253c2d}.button-primary{background:#304d3c;color:#fff;white-space:nowrap}.button-primary:hover:not(:disabled){background:#253d2e}.button:disabled{opacity:.42;cursor:not-allowed}.panes{display:grid;grid-template-columns:1fr 1fr}.pane{min-width:0;display:flex;flex-direction:column}.pane+.pane{border-left:1px solid var(--line)}.pane-header{padding:22px 22px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px}.pane-header>div{display:flex;align-items:center;gap:10px}.pane-number{color:#a1aaa0;font:11px var(--mono)}.pane h2{font-size:13px;margin:0;font-weight:670}.tiny-hint{font-size:11px;color:#a0a9a0;text-align:right}.editor{position:relative;min-height:350px;margin:0 16px 0 22px;flex:1}.editor textarea,.highlight-layer,.output{font:12.5px/1.8 var(--mono);letter-spacing:0;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere}.editor textarea,.output{width:100%;height:350px;padding:17px;border:1px solid #edf0ec;border-radius:7px;background:#fafbf9;resize:vertical;outline:none;display:block}.editor textarea{position:relative;z-index:2;color:#3c493f;-webkit-text-fill-color:#3c493f;caret-color:#27382e;background:transparent;resize:none}.editor textarea::placeholder{color:#abb4ab;-webkit-text-fill-color:#abb4ab}.editor textarea::selection{background:#b8d9c6aa}.highlight-layer{position:absolute;z-index:1;inset:0;margin:0;padding:17px;border:1px solid transparent;border-radius:7px;overflow:hidden;pointer-events:none;color:transparent;-webkit-text-fill-color:transparent;background:#fafbf9}.highlight-layer mark{background:#f6dfa0;color:transparent;-webkit-text-fill-color:transparent;border-radius:2px;box-decoration-break:clone}.output{width:calc(100% - 38px);margin:0 22px 0 16px;color:#3c493f}.pane-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:67px;padding:12px 22px;color:#89968a;font-size:11px}.settings-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:16px 22px;background:#fcfdfb;border-top:1px solid var(--line)}.settings-head{font-size:11px;color:#89958a}.check{display:flex;align-items:center;gap:8px;color:#526054;font-size:12px;cursor:pointer}.check input{accent-color:#3c7457;width:14px;height:14px;margin:0}.below{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:29px 5px 62px}.below p{font-size:12px;line-height:1.8;color:#849087;margin:8px 0 0}.below .details{color:#5b715f}footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;padding:20px 0 30px;color:#9ba59c;font-size:11px}@media(max-width:800px){.shell{padding:0 18px}.topbar{height:70px}.intro{padding:48px 0 38px}.intro h1{letter-spacing:-2px}.panes,.below{grid-template-columns:1fr}.pane+.pane{border-left:none;border-top:1px solid var(--line)}.below{gap:24px;padding-bottom:35px}.editor{margin:0 16px}.output{width:calc(100% - 32px);margin:0 16px}.pane-header{padding:18px 16px}.pane-footer{padding:10px 16px}.workspace-header,.settings-row{padding:13px 16px}.tiny-hint{display:none}.local-label{font-size:0}.local-dot{width:8px;height:8px}.editor,.editor textarea,.output{min-height:270px;height:270px}footer{gap:10px;flex-wrap:wrap}}
@@ -196,6 +196,9 @@
 .language-switch button[aria-pressed="true"]{color:var(--green);font-weight:700}
 .language-switch button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 @media(max-width:600px){.topbar-right{gap:10px}.language-switch{gap:2px}}
+
+.workspace-actions{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:800px){.workspace-header{flex-wrap:wrap;gap:10px}.workspace-actions{justify-content:flex-start}}
 </style>
 </head>
 <body id="top">
@@ -206,7 +209,6 @@
     </header>
     <main>
       <section class="intro">
-        <div class="eyebrow" data-i18n="ui.eyebrow">LOCAL TOOL</div>
         <h1><span data-i18n="ui.headingFirst">Protect before</span><br><span data-i18n="ui.headingSecond">you share</span><span class="period">.</span></h1>
         <p data-i18n="ui.intro">Detect and hide sensitive data before sharing it with AI, promoting privacy, security, and data protection practices aligned with Brazil's LGPD.</p>
       </section>
@@ -218,7 +220,7 @@
       <section class="workspace" aria-label="Sanitization editor" data-i18n-aria-label="ui.editorLabel">
         <div class="workspace-header">
           <div class="workspace-title"><span data-i18n="ui.editor">Editor</span> <span class="soft-text" data-i18n="ui.editorSubtitle">/ text sanitization</span></div>
-          <div class="workspace-actions"><input type="file" id="text-file" accept=".txt,.json,.md,text/plain,application/json,text/markdown" aria-label="Import a TXT, JSON or Markdown file" data-i18n-aria-label="ui.importLabel" hidden><button id="text-pick" class="button button-text" type="button" data-i18n="ui.import">Import file</button><button id="example" class="button button-text" type="button" data-i18n="ui.example">Use example</button><button id="clear" class="button button-text" type="button" data-i18n="ui.clear">Clear all</button></div>
+          <div class="workspace-actions"><button id="redact-selection" class="button button-primary" type="button" disabled data-i18n="ui.redactSelection" data-i18n-title="ui.redactSelectionHint" title="Select a passage in the original text, then click to conceal it in the protected text.">Anonymize selection</button><input type="file" id="text-file" accept=".txt,.json,.md,text/plain,application/json,text/markdown" aria-label="Import a TXT, JSON or Markdown file" data-i18n-aria-label="ui.importLabel" hidden><button id="text-pick" class="button button-text" type="button" data-i18n="ui.import">Import file</button><button id="example" class="button button-text" type="button" data-i18n="ui.example">Use example</button><button id="clear" class="button button-text" type="button" data-i18n="ui.clear">Clear all</button></div>
         </div>
         <div class="text-file-info" id="text-file-info" hidden>
       <span class="text-file-label" data-i18n="ui.localFile">Local file</span><span class="text-file-name" id="text-file-name"></span>
@@ -1211,7 +1213,6 @@ const PDF_WORKER_DIGEST = 'a0e38cb820b77e598a3e099af31ac0d23c93673179f4ecb7b4274
 const enUS = {
   "ui.home": "SafePaste, home",
   "ui.local": "Everything happens in your browser",
-  "ui.eyebrow": "LOCAL TOOL",
   "ui.headingFirst": "Protect before",
   "ui.headingSecond": "you share",
   "ui.intro": "Detect and hide sensitive data before sharing it with AI, promoting privacy, security, and data protection practices aligned with Brazil's LGPD.",
@@ -1228,6 +1229,9 @@ const enUS = {
   "ui.localFile": "Local file",
   "ui.editable": "Editable · no upload",
   "ui.original": "Original text",
+  "ui.redactSelection": "Anonymize selection",
+  "ui.redactSelectionHint": "Select a passage in the original text, then click to conceal it in the protected text.",
+  "kind.Manual": "Manual selection",
   "ui.highlightHint": "Detected data is highlighted",
   "ui.inputPlaceholder": "Paste your text here…",
   "ui.protected": "Protected text",
@@ -1426,7 +1430,6 @@ const enUS = {
 const ptBR = {
   "ui.home": "SafePaste, início",
   "ui.local": "Tudo acontece no seu navegador",
-  "ui.eyebrow": "FERRAMENTA LOCAL",
   "ui.headingFirst": "Proteja antes",
   "ui.headingSecond": "de compartilhar",
   "ui.intro": "Identifique e oculte dados sensíveis antes de compartilhá-los com uma IA, promovendo mais privacidade, segurança e boas práticas alinhadas à LGPD.",
@@ -1443,6 +1446,9 @@ const ptBR = {
   "ui.localFile": "Arquivo local",
   "ui.editable": "Editável · nenhuma transferência",
   "ui.original": "Texto original",
+  "ui.redactSelection": "Anonimizar seleção",
+  "ui.redactSelectionHint": "Selecione um trecho no texto original e clique para ocultá-lo no texto protegido.",
+  "kind.Manual": "Seleção manual",
   "ui.highlightHint": "Os dados detectados são destacados",
   "ui.inputPlaceholder": "Cole seu texto aqui…",
   "ui.protected": "Texto protegido",
@@ -1791,7 +1797,21 @@ function resolveOverlaps(candidates) {
   return accepted.sort((a, b) => a.start - b.start);
 }
 
-function sanitize(source, options = {}) {
+// Keep manual ranges aligned with a contiguous editor change, including edits inside them.
+function rebaseManualRanges(before, after, ranges) {
+  let start = 0;
+  while (start < before.length && start < after.length && before[start] === after[start]) start++;
+  let oldEnd = before.length, newEnd = after.length;
+  while (oldEnd > start && newEnd > start && before[oldEnd - 1] === after[newEnd - 1]) { oldEnd--; newEnd--; }
+  const delta = newEnd - oldEnd;
+  return ranges.map(range => {
+    if (range.end <= start) return range;
+    if (range.start >= oldEnd) return { start: range.start + delta, end: range.end + delta };
+    return { start: Math.min(range.start, start), end: range.end > oldEnd ? range.end + delta : newEnd };
+  }).filter(range => range.end > range.start);
+}
+
+function sanitize(source, options = {}, manualRanges = []) {
   const input = String(source ?? '');
   const settings = { ...DEFAULT_DETECTIONS, ...options };
   // Compatibility with broad options from earlier versions.
@@ -1908,7 +1928,23 @@ function sanitize(source, options = {}) {
   if(settings.ip) add(/\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g,'Endereços IP','192.0.2.1',15);
   if(settings.uuid) add(/\b[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/gi,'UUIDs','00000000-0000-4000-8000-000000000000',10);
 
-  const accepted = resolveOverlaps(candidates);
+  let accepted = resolveOverlaps(candidates);
+  const manual = manualRanges.filter(({ start, end }) =>
+    Number.isInteger(start) && Number.isInteger(end) && start >= 0 && end > start && end <= input.length
+  ).map(({ start, end }) => ({ start, end, kind: 'Manual', replacement: '[REDACTED]' }));
+  if (manual.length) {
+    // Union intersecting hits so a partial selection never exposes an automatic match.
+    const merged = [];
+    for (const hit of [...accepted, ...manual].sort((a, b) => a.start - b.start || a.end - b.end)) {
+      const previous = merged.at(-1);
+      if (previous && hit.start < previous.end) {
+        previous.end = Math.max(previous.end, hit.end);
+        previous.kind = 'Manual';
+        previous.replacement = '[REDACTED]';
+      } else merged.push({ ...hit });
+    }
+    accepted = merged.map(hit => ({ ...hit, original: input.slice(hit.start, hit.end) }));
+  }
   let text='',pos=0;
   for(const h of accepted){text+=input.slice(pos,h.start)+h.replacement;pos=h.end;}
   text+=input.slice(pos);
@@ -2002,6 +2038,12 @@ function updateSettingsStatus() {
   $('enable-all').disabled = enabled === all;
 }
 
+let manualRanges = [];
+let previousInput = '';
+const redactSelection = $('redact-selection');
+function updateSelection() {
+  redactSelection.disabled = input.selectionStart === input.selectionEnd;
+}
 let lastResult = {text:'',hits:[]};
 let importedTextFile = null;
 let fileReadVersion = 0;
@@ -2039,6 +2081,7 @@ textFileInput.addEventListener('change', async () => {
     if (version !== fileReadVersion) return;
     if (extension === 'json') validateJsonFile(content);
     setImportedTextFile({ name: selected.name, extension });
+    manualRanges = [];
     input.value = content;
     input.scrollTop = 0;
     input.scrollLeft = 0;
@@ -2052,7 +2095,10 @@ textFileInput.addEventListener('change', async () => {
   }
 });
 function update() {
-  lastResult = sanitize(input.value,detectorOptions());
+  manualRanges = rebaseManualRanges(previousInput, input.value, manualRanges);
+  previousInput = input.value;
+  lastResult = sanitize(input.value,detectorOptions(),manualRanges);
+  updateSelection();
   output.value = lastResult.text;
   copyFeedback = null;
   renderText();
@@ -2081,12 +2127,21 @@ function renderText() {
 }
 function syncScroll(){ $('highlight').scrollTop = input.scrollTop; $('highlight').scrollLeft = input.scrollLeft; }
 input.addEventListener('input',update);
+for (const event of ['select', 'keyup', 'mouseup', 'focus']) input.addEventListener(event, updateSelection);
+document.addEventListener('selectionchange', updateSelection);
+redactSelection.addEventListener('click', () => {
+  const start = input.selectionStart, end = input.selectionEnd;
+  if (end <= start) return;
+  manualRanges.push({ start, end });
+  update();
+});
 input.addEventListener('scroll',syncScroll);
 for(const toggle of detectors) toggle.addEventListener('change',()=>{updateSettingsStatus();update();});
 $('enable-all').addEventListener('click',()=>{for(const toggle of detectors) toggle.checked=true;updateSettingsStatus();update();});
-$('clear').addEventListener('click',()=>{clearImportedTextFile();input.value='';output.value='';input.scrollTop=0;input.scrollLeft=0;update();input.focus();});
+$('clear').addEventListener('click',()=>{clearImportedTextFile();manualRanges=[];input.value='';output.value='';input.scrollTop=0;input.scrollLeft=0;update();input.focus();});
 $('example').addEventListener('click',()=>{
   clearImportedTextFile();
+  manualRanges = [];
   input.value='OPENAI_API_KEY=sk-proj-EXEMPLO_TOKEN_DE_TESTE12345\nDATABASE_URL=postgresql://admin:senha_ficticia@db.exemplo.invalid:5432/producao\nContato: contato@empresa.com.br\nTelefone: (48) 98888-7777\nEndereço: Rua das Flores, 123, Centro - São José/SC, CEP 88100-000\nCPF: 123.456.789-09\nServidor: 10.20.30.40\nAuthorization: Bearer token_de_exemplo_1234567890';
   update();input.focus();
 });

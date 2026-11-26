@@ -15,6 +15,12 @@ Markdown is plain text: no HTML rendering or script execution. Regex substitutio
 
 `src/text-files.js` contains pure helpers; `src/app.js` owns browser state. Validation errors use stable `LocalizedError` keys, translated at display time, including after a language change. Existing helper callers retain Portuguese default download suffixes; the interface passes localized naming options explicitly.
 
+## Manual text selections
+
+Select a passage in the original textarea and use **Anonymize selection**. `sanitize(source, options, manualRanges)` accepts original UTF-16 offsets and replaces each selected occurrence with the language-independent `[REDACTED]` marker. Intersecting selections and automatic hits are combined into complete concealed regions. The original stays editable; ranges follow contiguous text edits, including replacements within a selected region. Review ranges after edits, especially undo/redo or replacements involving repeated text. There is no individual undo control for manual redactions.
+
+Selections are memory-only and reset on clear, example load or successful file import. Language changes and detection toggles preserve them. Existing JSON validation and sharing guards still apply. Manual text ranges do not change automatic detection rules or the Python PDF CLI; browser PDF manual rectangles remain a separate workflow.
+
 ## Add a text format
 
 1. Confirm it is UTF-8 text, not a binary container such as DOCX.

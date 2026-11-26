@@ -1,5 +1,5 @@
 import { createI18n, translatePage, translatedError } from './i18n.js';
-import { sanitize } from './sanitize.js';
+import { sanitize, rebaseManualRanges } from './sanitize.js';
 import { inspectTextFile, decodeTextBuffer, validateJsonFile, sanitizedJsonIsValid, protectedTextFilename } from './text-files.js';
 const $ = id => document.getElementById(id);
 let preferenceStorage;
@@ -49,6 +49,12 @@ function updateSettingsStatus() {
   $('enable-all').disabled = enabled === all;
 }
 
+let manualRanges = [];
+let previousInput = '';
+const redactSelection = $('redact-selection');
+function updateSelection() {
+  redactSelection.disabled = input.selectionStart === input.selectionEnd;
+}
 let lastResult = {text:'',hits:[]};
 let importedTextFile = null;
 let fileReadVersion = 0;
@@ -86,6 +92,7 @@ textFileInput.addEventListener('change', async () => {
     if (version !== fileReadVersion) return;
     if (extension === 'json') validateJsonFile(content);
     setImportedTextFile({ name: selected.name, extension });
+    manualRanges = [];
     input.value = content;
     input.scrollTop = 0;
     input.scrollLeft = 0;
@@ -99,7 +106,10 @@ textFileInput.addEventListener('change', async () => {
   }
 });
 function update() {
-  lastResult = sanitize(input.value,detectorOptions());
+  manualRanges = rebaseManualRanges(previousInput, input.value, manualRanges);
+  previousInput = input.value;
+  lastResult = sanitize(input.value,detectorOptions(),manualRanges);
+  updateSelection();
   output.value = lastResult.text;
   copyFeedback = null;
   renderText();
@@ -128,12 +138,21 @@ function renderText() {
 }
 function syncScroll(){ $('highlight').scrollTop = input.scrollTop; $('highlight').scrollLeft = input.scrollLeft; }
 input.addEventListener('input',update);
+for (const event of ['select', 'keyup', 'mouseup', 'focus']) input.addEventListener(event, updateSelection);
+document.addEventListener('selectionchange', updateSelection);
+redactSelection.addEventListener('click', () => {
+  const start = input.selectionStart, end = input.selectionEnd;
+  if (end <= start) return;
+  manualRanges.push({ start, end });
+  update();
+});
 input.addEventListener('scroll',syncScroll);
 for(const toggle of detectors) toggle.addEventListener('change',()=>{updateSettingsStatus();update();});
 $('enable-all').addEventListener('click',()=>{for(const toggle of detectors) toggle.checked=true;updateSettingsStatus();update();});
-$('clear').addEventListener('click',()=>{clearImportedTextFile();input.value='';output.value='';input.scrollTop=0;input.scrollLeft=0;update();input.focus();});
+$('clear').addEventListener('click',()=>{clearImportedTextFile();manualRanges=[];input.value='';output.value='';input.scrollTop=0;input.scrollLeft=0;update();input.focus();});
 $('example').addEventListener('click',()=>{
   clearImportedTextFile();
+  manualRanges = [];
   input.value='OPENAI_API_KEY=sk-proj-EXEMPLO_TOKEN_DE_TESTE12345\nDATABASE_URL=postgresql://admin:senha_ficticia@db.exemplo.invalid:5432/producao\nContato: contato@empresa.com.br\nTelefone: (48) 98888-7777\nEndereço: Rua das Flores, 123, Centro - São José/SC, CEP 88100-000\nCPF: 123.456.789-09\nServidor: 10.20.30.40\nAuthorization: Bearer token_de_exemplo_1234567890';
   update();input.focus();
 });

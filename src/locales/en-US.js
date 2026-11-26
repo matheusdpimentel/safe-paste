@@ -1,7 +1,6 @@
 export const enUS = {
   "ui.home": "SafePaste, home",
   "ui.local": "Everything happens in your browser",
-  "ui.eyebrow": "LOCAL TOOL",
   "ui.headingFirst": "Protect before",
   "ui.headingSecond": "you share",
   "ui.intro": "Detect and hide sensitive data before sharing it with AI, promoting privacy, security, and data protection practices aligned with Brazil's LGPD.",
@@ -18,6 +17,9 @@ export const enUS = {
   "ui.localFile": "Local file",
   "ui.editable": "Editable · no upload",
   "ui.original": "Original text",
+  "ui.redactSelection": "Anonymize selection",
+  "ui.redactSelectionHint": "Select a passage in the original text, then click to conceal it in the protected text.",
+  "kind.Manual": "Manual selection",
   "ui.highlightHint": "Detected data is highlighted",
   "ui.inputPlaceholder": "Paste your text here…",
   "ui.protected": "Protected text",

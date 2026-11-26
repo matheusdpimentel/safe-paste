@@ -25,6 +25,8 @@ Sanitizador de textos, arquivos TXT/JSON/Markdown e PDFs para revisão de dados 
 - Detecção por regras para credenciais, tokens e determinados dados pessoais ou de rede.
 - **PDF (experimental):** seleção local, prévia por página, tarjas automáticas e manuais, confirmação obrigatória e download de um PDF novo, composto somente por imagens.
 
+Selecione um trecho no **Texto original** e clique em **Anonimizar seleção** para substituir essa ocorrência por `[REDACTED]` no texto protegido. Repita para outros trechos. As seleções manuais acompanham edições e são mantidas ao mudar o idioma ou as detecções; limpar, carregar um exemplo ou importar outro arquivo as remove. Padrões automáticos sobrepostos são ocultados por inteiro. JSON protegido inválido continua bloqueando cópia/download. Revise sempre o resultado.
+
 ## Importar e baixar TXT, JSON ou Markdown
 
 1. Na aba **Texto e código**, clique em **Importar arquivo** e selecione `.txt`, `.json` ou `.md` (máximo **5 MB**, codificação **UTF-8**).

@@ -70,7 +70,21 @@ function resolveOverlaps(candidates) {
   return accepted.sort((a, b) => a.start - b.start);
 }
 
-export function sanitize(source, options = {}) {
+// Keep manual ranges aligned with a contiguous editor change, including edits inside them.
+export function rebaseManualRanges(before, after, ranges) {
+  let start = 0;
+  while (start < before.length && start < after.length && before[start] === after[start]) start++;
+  let oldEnd = before.length, newEnd = after.length;
+  while (oldEnd > start && newEnd > start && before[oldEnd - 1] === after[newEnd - 1]) { oldEnd--; newEnd--; }
+  const delta = newEnd - oldEnd;
+  return ranges.map(range => {
+    if (range.end <= start) return range;
+    if (range.start >= oldEnd) return { start: range.start + delta, end: range.end + delta };
+    return { start: Math.min(range.start, start), end: range.end > oldEnd ? range.end + delta : newEnd };
+  }).filter(range => range.end > range.start);
+}
+
+export function sanitize(source, options = {}, manualRanges = []) {
   const input = String(source ?? '');
   const settings = { ...DEFAULT_DETECTIONS, ...options };
   // Compatibility with broad options from earlier versions.
@@ -187,7 +201,23 @@ export function sanitize(source, options = {}) {
   if(settings.ip) add(/\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g,'Endereços IP','192.0.2.1',15);
   if(settings.uuid) add(/\b[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/gi,'UUIDs','00000000-0000-4000-8000-000000000000',10);
 
-  const accepted = resolveOverlaps(candidates);
+  let accepted = resolveOverlaps(candidates);
+  const manual = manualRanges.filter(({ start, end }) =>
+    Number.isInteger(start) && Number.isInteger(end) && start >= 0 && end > start && end <= input.length
+  ).map(({ start, end }) => ({ start, end, kind: 'Manual', replacement: '[REDACTED]' }));
+  if (manual.length) {
+    // Union intersecting hits so a partial selection never exposes an automatic match.
+    const merged = [];
+    for (const hit of [...accepted, ...manual].sort((a, b) => a.start - b.start || a.end - b.end)) {
+      const previous = merged.at(-1);
+      if (previous && hit.start < previous.end) {
+        previous.end = Math.max(previous.end, hit.end);
+        previous.kind = 'Manual';
+        previous.replacement = '[REDACTED]';
+      } else merged.push({ ...hit });
+    }
+    accepted = merged.map(hit => ({ ...hit, original: input.slice(hit.start, hit.end) }));
+  }
   let text='',pos=0;
   for(const h of accepted){text+=input.slice(pos,h.start)+h.replacement;pos=h.end;}
   text+=input.slice(pos);
